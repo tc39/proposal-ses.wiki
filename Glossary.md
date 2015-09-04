@@ -82,13 +82,13 @@ ES5 to actual ES3. This translator is heavyweight in three regards:
 
 ## SES5 
 
-(This is what we currently refer to as "SES". I introduce the "5" in
-order to make further distinctions.)
+This is what we currently refer to as "SES" or
+"[Secure EcmaScript](https://github.com/google/caja/wiki/SES)". 
+I introduce the "5" in order to make further distinctions.
 
 Our current system for enforcing
 a user-mode subset of ES5 on an ES5 or ES6 system. It cannot be used
-on an ES3 system, including IE9. The name "SES" is for "Secure
-EcmaScript". SES5 is a purely client-side library written in ES5 and
+on an ES3 system, including IE9. SES5 is a purely client-side library written in ES5 and
 enforces these restriction without any translation. In comparison with ES5/3:
 
   * SES5 is easy to deploy, because it only a JS library that does not
