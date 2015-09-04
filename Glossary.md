@@ -1,9 +1,9 @@
 # Glossary
 
-## Sandbox
+## Browser Sandbox
 
-An soft isolation boundary like the browser's sandboxed 
-unique origin iframe or worker that cannot be prevented from
+An soft isolation boundary, like the browser's sandboxed 
+unique origin iframe or worker, that cannot be prevented from
 sending whatever bits it wants to any site on the internet. The browser's
 isolation boundaries do nothing to prevent unconstrained outward
 (page to site) communication. They are based on the same origin 
@@ -61,7 +61,7 @@ The name "Domado" is Spanish for tamed.
 The Ecma committee that standardizes JavaScript.
 ES3, ES5, ES6: Successive versions of the JavaScript standard.
 ES3 was ratified in 1999. ES5 in 2009. ES6 in 2015. 
-IE9 is that only ES3 browser still in significant deployment. All
+IE9 is the only ES3 browser still in significant deployment. All
 other browsers deployed today have full implementations of ES5
 and different partial implementations of ES6.
 
