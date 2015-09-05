@@ -97,7 +97,10 @@ enforces these restriction without any translation. In comparison with ES5/3:
     it is the same JavaScript source text that it was. 
   * The runtime is fairly small, but the time it takes to initialize
     its runtime environment is still substantial. Thus, SES5 still adds
-    significant latency to initial page load. 
+    significant latency to initial page load.
+
+See [Differences between SES, SES5, and ES5](
+https://github.com/FUDCo/ses-realm/wiki/Differences-between-SES,-SES5,-and-ES5)
 
 ## Standard SES
 
