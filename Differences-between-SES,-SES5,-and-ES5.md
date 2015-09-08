@@ -42,7 +42,7 @@ By default, ES5 code is non-strict, which is compatible enough with
 legacy ES3 code in exhange for preserving most of the semantic
 minefields that make ES3 programming hell. For example, ES5 non-strict
 code, like ES3 code, is not lexically scoped, and in ways almost no
-one understood. Non-strict failed assignments are silent, allowing
+developer understands. Non-strict failed assignments are silent, allowing
 control flow to proceed on paths that assumed success.
 
 So ES5 best practice is to always
@@ -74,7 +74,7 @@ standards are unproblematic and universal, and have come to be
 recognized as harmless _de facto_ standards (e.g.,
 `String.prototype.anchor`).
 
-ES5 best practice limits code to relying only on such _de jure_ or
+ES5 best practice limits code to relying only on _de jure_ or
 harmless _de facto_ properties. While best practice code may attempt
 to use non-standard features when present, all such uses should be
 conditioned on feature tests for the presence of these properties, and
