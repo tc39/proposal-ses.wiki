@@ -2,11 +2,11 @@
 
 ## Browser Sandbox
 
-An soft isolation boundary, like the browser's sandboxed 
+A soft isolation boundary, like the browser's sandboxed 
 unique origin iframe or worker, that cannot be prevented from
 sending whatever bits it wants to any site on the internet. The browser's
 isolation boundaries do nothing to prevent unconstrained outward
-(page to site) communication. They are based on the same origin 
+(page to site) communication. These boundaries are based on the same origin 
 policy (SOP) which does nothing to impede even two way conversations 
 of arbitrary information between page content and arbitrary 
 collaborator sites on the internet. The SOP only restricts the information 
@@ -16,7 +16,7 @@ own origin, i.e., inward communications from non-collaborating sites.
 ## Compartment
 
 An isolation boundary that provides full mediation of
-all attempts of things on either side of the boundary to communicate 
+all attempts by things on either side of the boundary to communicate 
 with each other. If the compartment allows no communication, then 
 the things in the compartment are fully isolated. In an Operating 
 System, a user-mode process is a compartment, in that it can only 
@@ -59,11 +59,11 @@ The name "Domado" is Spanish for tamed.
 ## TC39
 
 The Ecma committee that standardizes JavaScript.
-ES3, ES5, ES6: Successive versions of the JavaScript standard.
-ES3 was ratified in 1999. ES5 in 2009. ES6 in 2015. 
+ES3, ES5, and ES6 are successive versions of the JavaScript standard.
+ES3 was ratified in 1999, ES5 in 2009, and ES6 in 2015. 
 IE9 is the only ES3 browser still in significant deployment. All
 other browsers deployed today have full implementations of ES5
-and different partial implementations of ES6.
+and various partial implementations of ES6.
 
 ## ES5/3
 
@@ -84,9 +84,9 @@ ES5 to actual ES3. This translator is heavyweight in three regards:
 
 This is what we currently refer to as "SES" or
 "[Secure EcmaScript](https://github.com/google/caja/wiki/SES)". 
-I introduce the "5" in order to make further distinctions.
+We introduce the "5" in order to make further distinctions.
 
-Our current system for enforcing
+This is the current system for enforcing
 a user-mode subset of ES5 on an ES5 or ES6 system. It cannot be used
 on an ES3 system, including IE9. SES5 is a purely client-side library written in ES5 and
 enforces these restriction without any translation. In comparison with ES5/3:
