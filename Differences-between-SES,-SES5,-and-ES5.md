@@ -182,7 +182,7 @@ knows to worry about,
 
 In ES5, almost all specified properties of build in primordial objects
 are specified to start in the writable and configurable state. And the
-built in primordial objects are themselves specified to start in the
+built-in primordial objects are themselves specified to start in the
 extensible state. Since all code loaded into a context (frame)
 implicitly shares much of this primordial state, this implicit access
 to shared mutable state represents an un-granted communications
@@ -210,7 +210,7 @@ Unfortunately, due to a
 [mistake made when specifying ES5](http://wiki.ecmascript.org/doku.php?id=strawman:fixing_override_mistake),
 there is one bit of ES5 best practice which would break given naively
 frozen primordials. Suffice it to say that we specify SES5 to not
-suffer from
+suffer from this
 [mistake made when specifying ES5](http://wiki.ecmascript.org/doku.php?id=strawman:fixing_override_mistake),
 and so not be in conflict with ES5 best practices. And on conforming
 ES5 platforms, we implement a reasonable approximation of this spec to
@@ -224,7 +224,7 @@ below.
 A no-argument call to the `Date` constructor, `new Date()`, as well as
 a call to `Date.now()` gives access access to the current date and
 time, which is an un-granted read-only access to be effected by state
-change of the outside world (the advance of time). Further, but
+changes to the outside world (the advance of time). Further, by
 providing undeniable access to time, we widen the information leakage
 possible through covert timing channels. Since SES5 makes no claims to
 prevent or even inhibit covert channels, and since this channel is
@@ -245,7 +245,7 @@ entropy need not be affected in any way by a call to Math.random(),
 and so we could safely consider it a read-only channel, like Date.
 
 However, `Math.random()` is not specified to provide such high quality
-entropy, and actually implementations are know to provide low enough
+entropy, and actual implementations are known to provide low enough
 entropy to lead to actual security problems. But again, since SES5
 makes no claims to prevent or inhibit covert channels, SES5 currently
 does not tighten this spec, and current SES5 implementations do not
@@ -288,9 +288,10 @@ throw a TypeError on IE, but may change out mind.
 
 The following code does not violate any ES5 best practice:
 
-``` function Point(x, y) { this.x = x; this.y = y; }
-  Point.prototype.toString = function() { return '<' + x + ',' + y +
-  '>'; }; ```
+    function Point(x, y) { this.x = x; this.y = y; }
+    Point.prototype.toString = function() {
+       return '<' + x + ',' + y + '>';
+    };
 
 However, if SES5 simply freezes the ES5 primordials, then the above
 code would fail. The reason being that ES5 specifies that an attempt
