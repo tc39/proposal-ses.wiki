@@ -119,13 +119,14 @@ globals. As with non-standard properties, best practice code may
 attempt to use such non-standard globals if present, but should
 condition such usage on feature testing whether those variables are
 present and have a value other than `undefined`, such as by testing
-``` if (typeof someConventionalGlobal === 'undefined') {
-  // If someConventionalGlobal is either absent or has value undefined
-  // Fallback behavior may simply be to terminate with an informative diagnostic
-} else {
-  // If someConventionalGlobal is both present and has a non-undefined value
-  // we may use it, assuming it has its conventional meaning
-} ```
+
+    if (typeof someConventionalGlobal === 'undefined') {
+        // If someConventionalGlobal is either absent or has value undefined
+        // Fallback behavior may simply be to terminate with an informative diagnostic
+    } else {
+        // If someConventionalGlobal is both present and has a non-undefined value
+        // we may use it, assuming it has its conventional meaning
+    }
 
 Beyond the whitelisted globals, SES5 code may see additional global
 variable names depending on how it is spawned, including names like
