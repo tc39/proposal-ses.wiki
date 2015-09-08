@@ -309,7 +309,7 @@ else. We make the pragmatic assumption that only properties of
 prototypical objects need to be overridable by assignment. SES5 makes
 these properties into accessor (getter/setter) properties whose setter
 accepts the above code. For these properties, it emulates the
-situation where
+situation where the
 [ES5 Override Mistake](http://wiki.ecmascript.org/doku.php?id=strawman:fixing_override_mistake)
 is fixed.
 
@@ -425,19 +425,14 @@ translation that allows top level declarations to be used in this
 way. Instead, to write code that works as both regular JavaScript
 script code and as Target-SES5 script code, use the following pattern:
 
-``` (function(global) { "use strict";
-
-  global.foo = 8; // as if a top-level "var foo = 8;"
-
-  .... foo + 3 ....  // foo is now a property on imports and in the
-  "global" scope for this script.
-
-})(this); ```
+    (function(global) {
+        "use strict";
+        global.foo = 8; // as if a top-level "var foo = 8;"
+        .... foo + 3 ....  // foo is now a property on imports and in the "global" scope for this script.
+    })(this); 
 
 The mitigateGotchas stage implemented by SES5 rewrites variable
-declarations of the form:
-
-`var x = expression;` to `this.x = expression;` `var x; ` to `this.x =
+declarations of the form: `var x = expression;` to `this.x = expression;` and `var x; ` to `this.x =
 this.x`
 
 Variable declaration in top-level for..in loops, however, are not
@@ -463,11 +458,10 @@ To write `typeof` tests that operate the same way under ES5,
 Source-SES5, and Target-SES5, using the above framework giving us a
 `global` binding, replace "`typeof foo`" with "`typeof global.foo`".
 
-``` (function(global) { "use strict";
-
-  ... typeof global.foo ... // like conventional "typeof foo"
-
-})(this); ```
+    (function(global) {
+        "use strict";
+        ... typeof global.foo ... // like conventional "typeof foo"
+    })(this);
 
 ## `this`-binding of Global Function Calls
 
@@ -482,10 +476,9 @@ To write function calls that operate the same way under ES5-strict,
 Source-SES5, and Target-SES5, always wrap the function to be called in
 an otherwise-useless comma expression:
 
-``` ... (1,foo)() ... // like conventional "foo()" ```
+    ... (1,foo)() ... // like conventional "foo()"
 
 ## Safety of Thrown Values
-
 
 In Source-SES5, when some thrown value is caught, the value as caught
 is guaranteed to be immutable and powerless. If the Source-SES5
