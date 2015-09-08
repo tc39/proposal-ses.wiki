@@ -121,11 +121,13 @@ condition such usage on feature testing whether those variables are
 present and have a value other than `undefined`, such as by testing
 
     if (typeof someConventionalGlobal === 'undefined') {
-        // If someConventionalGlobal is either absent or has value undefined
-        // Fallback behavior may simply be to terminate with an informative diagnostic
+        // If someConventionalGlobal is either absent or has value
+        // undefined, fallback behavior may simply be to terminate
+        // with an informative diagnostic
     } else {
-        // If someConventionalGlobal is both present and has a non-undefined value
-        // we may use it, assuming it has its conventional meaning
+        // If someConventionalGlobal is both present and has a
+        // non-undefined value we may use it, assuming it has its
+        // conventional meaning
     }
 
 Beyond the whitelisted globals, SES5 code may see additional global
@@ -428,7 +430,8 @@ script code and as Target-SES5 script code, use the following pattern:
     (function(global) {
         "use strict";
         global.foo = 8; // as if a top-level "var foo = 8;"
-        .... foo + 3 ....  // foo is now a property on imports and in the "global" scope for this script.
+        .... foo + 3 ....  // foo is now a property on imports and in
+                           // the "global" scope for this script.
     })(this); 
 
 The mitigateGotchas stage implemented by SES5 rewrites variable
